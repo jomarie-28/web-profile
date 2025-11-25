@@ -1,0 +1,38 @@
+{
+  "profiles": [
+    {
+      "shortName": "Jomarie",
+      "name": "Jomarie Aguinaldo",
+      "role": "Information Technology Student",
+      "image": "jomarie.jpg",
+      "badges": ["Backend", "Database", "Problem Solver"],
+      "contact": {
+        "email": "aguinaldojomarie2@gmail.com",
+        "location": "Aparri, Cagayan"
+      },
+      "about": "IT student with strengths in backend development and database design. Experienced with PHP, Node.js, and SQL. Interested in system integration and API development.",
+      "skills": [
+        { "name": "PHP", "level": 80 },
+        { "name": "Node.js", "level": 70 },
+        { "name": "SQL / PostgreSQL", "level": 78 },
+        { "name": "Data Structures", "level": 72 },
+        { "name": "Linux", "level": 68 }
+      ],
+      "experience": [
+        {
+          "title": "Database Assistant — School Project",
+          "date": "Sep 2024",
+          "description": "Designed a normalized schema and implemented queries for a small inventory system."
+        }
+      ],
+      "education": [
+        {
+          "degree": "Bachelor of Science in Information Technology",
+          "school": "Cagayan State University - Aparri",
+          "year": "2025 - Present",
+          "details": "Focus: Systems Development & Databases"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Sky Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --neon-blue: #6bdcff;
+    --neon-purple: #d08aff;
+    --neon-pink: #ff7ce3;
+    --text-light: #e9f8ff;
+    --text-soft: #b7ddff;
+}
+
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family: Inter, sans-serif;
+    color: var(--text-light);
+    background:
+        radial-gradient(circle at 20% -10%, #6bdcff55, transparent 60%),
+        radial-gradient(circle at 80% 10%, #d08aff55, transparent 60%),
+        linear-gradient(to bottom, #0c122e, #070b1f 60%);
+    overflow-x:hidden;
+}
+
+/* NAVIGATION */
+nav{
+    position: fixed;
+    width: 100%;
+    top:0;
+    left:0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    z-index:10;
+    display:flex;
+    justify-content:center;
+    padding:10px 0;
+}
+nav a{
+    color: var(--text-light);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight:600;
+    transition: 0.3s;
+}
+nav a:hover{
+    color: var(--neon-pink);
+}
+
+/* floating neon clouds */
+.cloud {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #6bdcff55, transparent 70%);
+    filter: blur(70px);
+    animation: floatclouds 14s ease-in-out infinite;
+    z-index: 0;
+}
+.cloud.c1 { top: -80px; left: -50px; }
+.cloud.c2 { top: 40%; right: -60px; animation-duration: 18s; }
+.cloud.c3 { bottom: -90px; left: 30%; animation-duration: 22s; }
+
+@keyframes floatclouds {
+    50% { transform: translateY(-40px) translateX(20px); }
+}
+
+/* WRAPPER */
+.wrap{
+    max-width:1000px;
+    margin:100px auto 40px;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:28px;
+}
+.header img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:50%;
+    border: 3px solid var(--neon-blue);
+    margin-bottom:12px;
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+.header h1{
+    margin:0;
+    font-size:2.5rem;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 15px #6bdcff88;
+}
+.header p{color:var(--text-soft); margin-top:6px; font-size:1.1rem;}
+
+/* CARD STYLES */
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:20px;
+    backdrop-filter: blur(14px);
+    box-shadow:0 0 25px rgba(100,200,255,0.18);
+    animation: fadein 0.7s ease;
+}
+@keyframes fadein {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+.card h2{
+    margin-top:0;
+    font-size:1.4rem;
+    color:var(--neon-blue);
+    text-shadow:0 0 8px var(--neon-blue);
+}
+
+/* SKILL BARS */
+.skill{margin-bottom:15px;}
+.skill-name{font-weight:600;margin-bottom:6px;}
+.bar{
+    width:100%;
+    background:rgba(255,255,255,0.1);
+    height:12px;
+    border-radius:999px;
+    overflow:hidden;
+}
+.bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    width:0;
+    box-shadow:0 0 10px var(--neon-blue);
+    animation: grow 1.6s forwards;
+}
+@keyframes grow {to {width: var(--w);} }
+
+.experience-item{margin-bottom:16px;}
+.experience-item h3{
+    margin:0;
+    font-size:1.1rem;
+    color:var(--neon-purple);
+    text-shadow:0 0 6px var(--neon-purple);
+}
+.date{font-size:0.9rem;color:var(--text-soft);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .wrap{margin:120px 15px 40px;}
+    .header h1{font-size:2rem;}
+    .header p{font-size:1rem;}
+    nav a{margin:0 10px;font-size:0.95rem;}
+    .header img{width:110px;height:110px;}
+}
+@media(max-width:480px){
+    .wrap{margin:120px 10px 40px;padding:15px;}
+    .header h1{font-size:1.8rem;}
+    .header p{font-size:0.95rem;}
+    .header img{width:90px;height:90px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#about-section">About</a>
+    <a href="#skills-section">Skills</a>
+    <a href="#experience-section">Experience</a>
+    <a href="#education-section">Education</a>
+</nav>
+
+<!-- Neon Sky Clouds -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+
+<div class="wrap">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <img id="profile-pic" src="" alt="Profile Picture">
+        <h1 id="name"></h1>
+        <p id="subtitle"></p>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="card" id="about-section">
+        <h2>About Me</h2>
+        <p id="about"></p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="card" id="skills-section">
+        <h2>Skills</h2>
+        <div id="skills"></div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="card" id="experience-section">
+        <h2>Experience & Projects</h2>
+        <div id="experience"></div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="card" id="education-section">
+        <h2>Education</h2>
+        <div id="education"></div>
+    </div>
+
+</div>
+
+<script>
+fetch("data.json")
+.then(res => res.json())
+.then(data => {
+    const profile = data.profiles.find(p => p.name === "Jomarie Aguinaldo");
+    if(!profile) return console.error("Profile not found!");
+
+    document.getElementById("name").textContent = profile.name;
+    document.getElementById("subtitle").textContent = profile.role;
+    document.getElementById("about").textContent = profile.about;
+    document.getElementById("profile-pic").src = profile.image;
+
+    // Skills
+    let skillsHTML = "";
+    profile.skills.forEach(skill => {
+        skillsHTML += `
+            <div class="skill">
+                <div class="skill-name">${skill.name}</div>
+                <div class="bar"><span style="--w:${skill.level}%"></span></div>
+            </div>
+        `;
+    });
+    document.getElementById("skills").innerHTML = skillsHTML;
+
+    // Experience
+    let expHTML = "";
+    profile.experience.forEach(item => {
+        expHTML += `
+            <div class="experience-item">
+                <h3>${item.title}</h3>
+                <div class="date">${item.date}</div>
+                <p>${item.description}</p>
+            </div>
+        `;
+    });
+    document.getElementById("experience").innerHTML = expHTML;
+
+    // Education
+    const edu = profile.education[0];
+    document.getElementById("education").innerHTML = `
+        <p><strong>${edu.degree}</strong><br>
+        ${edu.school}<br>
+        <span style="color:var(--text-soft)">${edu.year}</span></p>
+    `;
+})
+.catch(err => console.error("Failed to load data.json:", err));
+</script>
+
+</body>
+</html>
